@@ -184,7 +184,7 @@ function f(n){if(!on)return;var t=(n-t0)/1000;draw(Math.min(1,Math.max(0,P(t))))
 requestAnimationFrame(f);
 })();
 </script>
-<script type="application/json" id="state">{"cats":[{"id":"brand-identity","name":"Brand identity","projects":[{"t":"Cleanwave rebrand","d":"Brand identity, plus a paper-and-mascot video made from it.","img":"/_blob/4bf4f1bb017c07f7c67d9a0c28ed81f2"},{"t":"Sakwa Agro Enterprise","d":"Branding for a rice, soya bean and livestock business in Bauchi."}]},{"id":"mascots","name":"Mascots","projects":[{"t":"Startup Bauchi mascots","d":"Human characters for a tech training and incubation hub."}]},{"id":"presentations","name":"Presentations","projects":[{"t":"Dormer pitch deck","d":"Slides for a student accommodation platform."}]},{"id":"cv-and-layout","name":"CV and layout","projects":[{"t":"My CV, redesigned","d":"Layout and style board, built in my own brand."}]},{"id":"flyers","name":"Flyers","projects":[]},{"id":"logo-animation","name":"Logo animation","projects":[]}]}</script>
+<script type="application/json" id="state">{"cats":[{"id":"brand-identity","name":"Brand identity","projects":[{"t":"Cleanwave rebrand","d":"Brand identity, plus a paper-and-mascot video made from it.","img":"images/cleanwave.jpg"},{"t":"Sakwa Agro Enterprise","d":"Branding for a rice, soya bean and livestock business in Bauchi."}]},{"id":"mascots","name":"Mascots","projects":[{"t":"Startup Bauchi mascots","d":"Human characters for a tech training and incubation hub."}]},{"id":"presentations","name":"Presentations","projects":[{"t":"Dormer pitch deck","d":"Slides for a student accommodation platform."}]},{"id":"cv-and-layout","name":"CV and layout","projects":[{"t":"My CV, redesigned","d":"Layout and style board, built in my own brand."}]},{"id":"flyers","name":"Flyers","projects":[]},{"id":"logo-animation","name":"Logo animation","projects":[]}]}</script>
 <script>
 (function(){
 var S={cats:[]};try{S=JSON.parse(document.getElementById('state').textContent)||S}catch(e){}
@@ -269,8 +269,9 @@ if(!window.claude||!claude.use){why('Editing is not available in this view. Open
   [].slice.call(c.querySelectorAll('[data-admin]')).forEach(function(n){n.remove()});
   var w=c.querySelector('#wk');if(w)w.textContent='';
   c.querySelector('#state').textContent=JSON.stringify(S).replace(/</g,'\\u003c');
-  try{await art.publish('<!DOCTYPE html>\n'+c.outerHTML)}
-  catch(e){if(e.code!=='conflict'){save.disabled=false;say('Could not publish: '+(e.message||e.code||'try again'))}}};
+  try{await art.publish('<!DOCTYPE html>\n'+c.outerHTML);say('Published.')}
+  catch(e){if(e.code==='conflict'){say('This page changed elsewhere. Copy unsaved edits before reloading.')}
+   else{save.disabled=false;say('Could not publish: '+(e.message||e.code||'try again'))}}};
  admin=true;render();
 })();
 })();
